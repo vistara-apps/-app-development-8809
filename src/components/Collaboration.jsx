@@ -1,218 +1,278 @@
-import React, { useState } from 'react';
-import { Users, Plus, MessageCircle, FileText, Clock, CheckCircle } from 'lucide-react';
-
-const mockTeamMembers = [
-  {
-    id: 1,
-    name: "Sarah Chen",
-    role: "Video Editor",
-    avatar: "https://images.unsplash.com/photo-1494790108755-2616b612b5c5?w=40&h=40&fit=crop&crop=face",
-    status: "online",
-    lastActive: "Active now"
-  },
-  {
-    id: 2,
-    name: "Mike Rodriguez",
-    role: "Motion Designer",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=40&h=40&fit=crop&crop=face",
-    status: "away",
-    lastActive: "2 hours ago"
-  },
-  {
-    id: 3,
-    name: "Emily Johnson",
-    role: "Creative Director",
-    avatar: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=40&h=40&fit=crop&crop=face",
-    status: "offline",
-    lastActive: "Yesterday"
-  }
-];
-
-const mockProjects = [
-  {
-    id: 1,
-    name: "Product Launch Campaign",
-    status: "in-review",
-    assignee: "Sarah Chen",
-    dueDate: "2024-01-20",
-    comments: 5
-  },
-  {
-    id: 2,
-    name: "Social Media Series",
-    status: "in-progress",
-    assignee: "Mike Rodriguez",
-    dueDate: "2024-01-25",
-    comments: 12
-  }
-];
+import React, { useState } from 'react'
+import Card from './ui/Card'
+import Button from './ui/Button'
+import { Users, MessageCircle, UserPlus, Clock, CheckCircle, AlertCircle, Send } from 'lucide-react'
 
 function Collaboration() {
-  const [activeTab, setActiveTab] = useState('team');
+  const [activeTab, setActiveTab] = useState('projects')
+  const [newComment, setNewComment] = useState('')
 
-  const getStatusColor = (status) => {
-    switch (status) {
-      case 'online':
-        return 'bg-accent';
-      case 'away':
-        return 'bg-yellow-500';
-      case 'offline':
-        return 'bg-surface';
-      case 'completed':
-        return 'bg-accent';
-      case 'in-progress':
-        return 'bg-primary';
-      case 'in-review':
-        return 'bg-yellow-500';
-      default:
-        return 'bg-surface';
+  const collaborativeProjects = [
+    {
+      id: 1,
+      name: 'Brand Campaign Video',
+      members: [
+        { name: 'Alex', role: 'Creator', avatar: '👤', status: 'online' },
+        { name: 'Sarah', role: 'Editor', avatar: '👩', status: 'online' },
+        { name: 'Mike', role: 'Client', avatar: '👨', status: 'offline' },
+      ],
+      status: 'In Review',
+      lastActivity: '2 hours ago',
+      comments: 12
+    },
+    {
+      id: 2,
+      name: 'Product Demo Series',
+      members: [
+        { name: 'Alex', role: 'Creator', avatar: '👤', status: 'online' },
+        { name: 'Emma', role: 'Designer', avatar: '👩‍🎨', status: 'online' },
+        { name: 'John', role: 'Producer', avatar: '👨‍💼', status: 'online' },
+      ],
+      status: 'In Progress',
+      lastActivity: '30 minutes ago',
+      comments: 8
     }
-  };
+  ]
+
+  const recentComments = [
+    {
+      id: 1,
+      author: 'Sarah',
+      avatar: '👩',
+      comment: 'The intro sequence looks great! Could we adjust the timing on the logo reveal?',
+      timestamp: '2 hours ago',
+      project: 'Brand Campaign Video'
+    },
+    {
+      id: 2,
+      author: 'Mike',
+      avatar: '👨',
+      comment: 'Love the overall direction. The brand colors need to be more prominent throughout.',
+      timestamp: '3 hours ago',
+      project: 'Brand Campaign Video'
+    },
+    {
+      id: 3,
+      author: 'Emma',
+      avatar: '👩‍🎨',
+      comment: 'Updated the graphics package. Ready for review!',
+      timestamp: '5 hours ago',
+      project: 'Product Demo Series'
+    }
+  ]
+
+  const teamMembers = [
+    { name: 'Sarah Johnson', role: 'Video Editor', avatar: '👩', status: 'online', projects: 3 },
+    { name: 'Mike Chen', role: 'Client Manager', avatar: '👨', status: 'offline', projects: 2 },
+    { name: 'Emma Davis', role: 'Motion Designer', avatar: '👩‍🎨', status: 'online', projects: 4 },
+    { name: 'John Smith', role: 'Producer', avatar: '👨‍💼', status: 'online', projects: 1 },
+  ]
+
+  const pendingApprovals = [
+    { id: 1, title: 'Final Cut - Brand Campaign', submittedBy: 'Alex', timeAgo: '2 hours ago' },
+    { id: 2, title: 'Color Correction - Product Demo', submittedBy: 'Sarah', timeAgo: '4 hours ago' },
+    { id: 3, title: 'Audio Mix - Tutorial Video', submittedBy: 'Emma', timeAgo: '1 day ago' },
+  ]
 
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-text-primary mb-2 flex items-center">
-          <Users className="w-8 h-8 text-accent mr-3" />
-          Team Collaboration
-        </h1>
-        <p className="text-text-secondary">
-          Manage your team, track project progress, and collaborate in real-time.
-        </p>
-      </div>
-      
-      {/* Tabs */}
-      <div className="card">
-        <div className="flex space-x-4 border-b border-surface/20 pb-4 mb-6">
-          {[
-            { id: 'team', label: 'Team Members', icon: Users },
-            { id: 'projects', label: 'Active Projects', icon: FileText },
-            { id: 'messages', label: 'Messages', icon: MessageCircle },
-          ].map((tab) => {
-            const Icon = tab.icon;
-            return (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center px-4 py-2 rounded-lg font-medium transition-colors duration-200 ${
-                  activeTab === tab.id
-                    ? 'bg-accent/20 text-accent border border-accent/30'
-                    : 'text-text-secondary hover:text-text-primary hover:bg-surface/50'
-                }`}
-              >
-                <Icon className="w-4 h-4 mr-2" />
-                {tab.label}
-              </button>
-            );
-          })}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-text-primary">Team Collaboration</h1>
+          <p className="text-text-secondary mt-1">Work together on video projects and manage feedback</p>
         </div>
-        
-        {/* Team Members */}
-        {activeTab === 'team' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-text-primary">Team Members</h2>
-              <button className="btn-primary flex items-center">
-                <Plus className="w-4 h-4 mr-2" />
-                Invite Member
-              </button>
-            </div>
-            
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              {mockTeamMembers.map((member) => (
-                <div key={member.id} className="flex items-center p-4 bg-bg rounded-lg border border-surface/20">
-                  <div className="relative">
-                    <img 
-                      src={member.avatar} 
-                      alt={member.name}
-                      className="w-12 h-12 rounded-full object-cover"
-                    />
-                    <div className={`absolute -bottom-1 -right-1 w-4 h-4 ${getStatusColor(member.status)} rounded-full border-2 border-bg`} />
-                  </div>
-                  <div className="ml-4 flex-1">
-                    <h3 className="font-medium text-text-primary">{member.name}</h3>
-                    <p className="text-sm text-text-secondary">{member.role}</p>
-                    <p className="text-xs text-text-secondary">{member.lastActive}</p>
-                  </div>
-                  <button className="btn-outline">
-                    <MessageCircle className="w-4 h-4 mr-2" />
-                    Message
-                  </button>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        
-        {/* Active Projects */}
-        {activeTab === 'projects' && (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-text-primary">Active Projects</h2>
-              <button className="btn-primary flex items-center">
-                <Plus className="w-4 h-4 mr-2" />
-                New Project
-              </button>
-            </div>
-            
-            <div className="space-y-4">
-              {mockProjects.map((project) => (
-                <div key={project.id} className="p-4 bg-bg rounded-lg border border-surface/20">
-                  <div className="flex items-center justify-between mb-3">
-                    <h3 className="font-medium text-text-primary">{project.name}</h3>
-                    <div className={`px-2 py-1 rounded text-xs font-medium ${
-                      project.status === 'in-review' ? 'bg-yellow-500/20 text-yellow-400' :
-                      project.status === 'in-progress' ? 'bg-primary/20 text-primary' :
-                      'bg-accent/20 text-accent'
-                    }`}>
-                      {project.status.replace('-', ' ')}
-                    </div>
-                  </div>
-                  <div className="flex items-center justify-between text-sm text-text-secondary">
-                    <div className="flex items-center space-x-4">
-                      <span className="flex items-center">
-                        <Users className="w-4 h-4 mr-1" />
-                        {project.assignee}
-                      </span>
-                      <span className="flex items-center">
-                        <Clock className="w-4 h-4 mr-1" />
-                        Due {new Date(project.dueDate).toLocaleDateString()}
-                      </span>
-                      <span className="flex items-center">
-                        <MessageCircle className="w-4 h-4 mr-1" />
-                        {project.comments} comments
-                      </span>
-                    </div>
-                    <button className="btn-outline">
-                      View Details
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
-        
-        {/* Messages */}
-        {activeTab === 'messages' && (
-          <div className="space-y-4">
-            <h2 className="text-lg font-semibold text-text-primary">Recent Messages</h2>
-            <div className="text-center py-12">
-              <MessageCircle className="w-16 h-16 text-text-secondary mx-auto mb-4" />
-              <h3 className="text-lg font-medium text-text-primary mb-2">No messages yet</h3>
-              <p className="text-text-secondary mb-6">
-                Start collaborating with your team by sending a message.
-              </p>
-              <button className="btn-primary">
-                Start Conversation
-              </button>
-            </div>
-          </div>
-        )}
+        <Button variant="primary">
+          <UserPlus className="w-4 h-4" />
+          Invite Team Member
+        </Button>
       </div>
+
+      {/* Tabs */}
+      <div className="flex gap-1 bg-surface rounded-lg p-1">
+        {[
+          { id: 'projects', label: 'Active Projects', icon: Users },
+          { id: 'comments', label: 'Recent Comments', icon: MessageCircle },
+          { id: 'team', label: 'Team Members', icon: Users },
+          { id: 'approvals', label: 'Pending Approvals', icon: Clock },
+        ].map((tab) => {
+          const Icon = tab.icon
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-primary text-white'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              <span className="hidden sm:inline">{tab.label}</span>
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Tab Content */}
+      {activeTab === 'projects' && (
+        <div className="space-y-4">
+          {collaborativeProjects.map((project) => (
+            <Card key={project.id} className="p-6">
+              <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <div className="flex-1">
+                  <div className="flex items-center gap-3 mb-3">
+                    <h3 className="text-lg font-semibold text-text-primary">{project.name}</h3>
+                    <span className={`px-2 py-1 rounded-full text-xs font-medium ${
+                      project.status === 'In Progress' 
+                        ? 'bg-blue-100 text-blue-800 dark:bg-blue-900 dark:text-blue-200'
+                        : 'bg-yellow-100 text-yellow-800 dark:bg-yellow-900 dark:text-yellow-200'
+                    }`}>
+                      {project.status}
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center gap-4 text-sm text-text-secondary mb-4">
+                    <span className="flex items-center gap-1">
+                      <Clock className="w-4 h-4" />
+                      {project.lastActivity}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <MessageCircle className="w-4 h-4" />
+                      {project.comments} comments
+                    </span>
+                  </div>
+                  
+                  <div className="flex items-center gap-2">
+                    <span className="text-sm text-text-secondary">Team:</span>
+                    <div className="flex items-center gap-2">
+                      {project.members.map((member, index) => (
+                        <div key={index} className="flex items-center gap-1">
+                          <span className="text-lg">{member.avatar}</span>
+                          <span className="text-sm text-text-primary">{member.name}</span>
+                          <div className={`w-2 h-2 rounded-full ${
+                            member.status === 'online' ? 'bg-green-400' : 'bg-gray-400'
+                          }`} />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button variant="outline">View Project</Button>
+                  <Button variant="primary">Add Comment</Button>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'comments' && (
+        <div className="space-y-4">
+          {/* New Comment Input */}
+          <Card className="p-6">
+            <h3 className="text-lg font-semibold text-text-primary mb-4">Add New Comment</h3>
+            <div className="space-y-4">
+              <textarea
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                placeholder="Share your feedback or ask a question..."
+                className="w-full h-24 p-3 bg-bg border border-surface rounded-lg resize-none focus:outline-none focus:ring-2 focus:ring-primary/50 text-text-primary placeholder-text-secondary"
+              />
+              <div className="flex gap-2">
+                <Button variant="primary" disabled={!newComment.trim()}>
+                  <Send className="w-4 h-4" />
+                  Post Comment
+                </Button>
+                <Button variant="outline">Cancel</Button>
+              </div>
+            </div>
+          </Card>
+
+          {/* Recent Comments */}
+          {recentComments.map((comment) => (
+            <Card key={comment.id} className="p-6">
+              <div className="flex items-start gap-4">
+                <span className="text-2xl">{comment.avatar}</span>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2 mb-2">
+                    <h4 className="font-medium text-text-primary">{comment.author}</h4>
+                    <span className="text-sm text-text-secondary">•</span>
+                    <span className="text-sm text-text-secondary">{comment.timestamp}</span>
+                    <span className="text-sm text-text-secondary">•</span>
+                    <span className="text-sm text-accent">{comment.project}</span>
+                  </div>
+                  <p className="text-text-primary">{comment.comment}</p>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'team' && (
+        <div className="space-y-4">
+          {teamMembers.map((member, index) => (
+            <Card key={index} className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="relative">
+                    <span className="text-3xl">{member.avatar}</span>
+                    <div className={`absolute -bottom-1 -right-1 w-3 h-3 rounded-full border-2 border-surface ${
+                      member.status === 'online' ? 'bg-green-400' : 'bg-gray-400'
+                    }`} />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-text-primary">{member.name}</h3>
+                    <p className="text-text-secondary">{member.role}</p>
+                    <p className="text-sm text-text-secondary">{member.projects} active projects</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm">
+                    <MessageCircle className="w-4 h-4" />
+                  </Button>
+                  <Button variant="outline" size="sm">Remove</Button>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'approvals' && (
+        <div className="space-y-4">
+          {pendingApprovals.map((approval) => (
+            <Card key={approval.id} className="p-6">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-4">
+                  <div className="bg-yellow-100 dark:bg-yellow-900 p-2 rounded-lg">
+                    <AlertCircle className="w-5 h-5 text-yellow-600 dark:text-yellow-400" />
+                  </div>
+                  <div>
+                    <h3 className="font-semibold text-text-primary">{approval.title}</h3>
+                    <p className="text-text-secondary">Submitted by {approval.submittedBy} • {approval.timeAgo}</p>
+                  </div>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button variant="outline" size="sm">Preview</Button>
+                  <Button variant="destructive" size="sm">Reject</Button>
+                  <Button variant="primary" size="sm">
+                    <CheckCircle className="w-4 h-4" />
+                    Approve
+                  </Button>
+                </div>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
     </div>
-  );
+  )
 }
 
-export default Collaboration;
+export default Collaboration

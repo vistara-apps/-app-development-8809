@@ -1,192 +1,166 @@
-import React, { useState } from 'react';
-import { FolderOpen, Upload, Search, Filter, Grid, List, Video, Image, Music } from 'lucide-react';
-
-const mockAssets = [
-  {
-    id: 1,
-    name: "Product Demo.mp4",
-    type: "video",
-    size: "45 MB",
-    duration: "2:30",
-    uploadDate: "2024-01-15",
-    thumbnail: "https://images.unsplash.com/photo-1611162617213-7d7a39e9b1d7?w=300&h=200&fit=crop"
-  },
-  {
-    id: 2,
-    name: "Brand Logo.png",
-    type: "image",
-    size: "2.1 MB",
-    uploadDate: "2024-01-14",
-    thumbnail: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=300&h=200&fit=crop"
-  },
-  {
-    id: 3,
-    name: "Background Music.mp3",
-    type: "audio",
-    size: "8.5 MB",
-    duration: "3:45",
-    uploadDate: "2024-01-13",
-    thumbnail: null
-  }
-];
+import React, { useState } from 'react'
+import Card from './ui/Card'
+import Button from './ui/Button'
+import { Upload, Search, Filter, Grid, List, Play, Download, Trash2, FolderPlus } from 'lucide-react'
 
 function MediaLibrary() {
-  const [viewMode, setViewMode] = useState('grid');
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterType, setFilterType] = useState('all');
+  const [viewMode, setViewMode] = useState('grid')
+  const [searchTerm, setSearchTerm] = useState('')
+  const [selectedCategory, setSelectedCategory] = useState('all')
 
-  const getTypeIcon = (type) => {
-    switch (type) {
-      case 'video':
-        return Video;
-      case 'image':
-        return Image;
-      case 'audio':
-        return Music;
-      default:
-        return FolderOpen;
-    }
-  };
+  const categories = [
+    { id: 'all', name: 'All Assets', count: 47 },
+    { id: 'videos', name: 'Videos', count: 23 },
+    { id: 'images', name: 'Images', count: 18 },
+    { id: 'audio', name: 'Audio', count: 6 },
+  ]
 
-  const filteredAssets = mockAssets.filter(asset => {
-    const matchesSearch = asset.name.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesFilter = filterType === 'all' || asset.type === filterType;
-    return matchesSearch && matchesFilter;
-  });
+  const assets = [
+    { id: 1, name: 'Product Launch Video', type: 'video', size: '45.2 MB', duration: '2:30', thumbnail: '🎬', date: '2024-01-15' },
+    { id: 2, name: 'Brand Logo Animation', type: 'video', size: '12.8 MB', duration: '0:15', thumbnail: '🎭', date: '2024-01-14' },
+    { id: 3, name: 'Hero Background', type: 'image', size: '3.2 MB', duration: null, thumbnail: '🖼️', date: '2024-01-13' },
+    { id: 4, name: 'Voiceover Track', type: 'audio', size: '8.5 MB', duration: '1:45', thumbnail: '🎵', date: '2024-01-12' },
+    { id: 5, name: 'Tutorial Series Intro', type: 'video', size: '28.7 MB', duration: '1:20', thumbnail: '📚', date: '2024-01-11' },
+    { id: 6, name: 'Product Shots', type: 'image', size: '5.1 MB', duration: null, thumbnail: '📸', date: '2024-01-10' },
+  ]
+
+  const filteredAssets = assets.filter(asset => {
+    const matchesSearch = asset.name.toLowerCase().includes(searchTerm.toLowerCase())
+    const matchesCategory = selectedCategory === 'all' || asset.type === selectedCategory.slice(0, -1)
+    return matchesSearch && matchesCategory
+  })
 
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-text-primary mb-2 flex items-center">
-          <FolderOpen className="w-8 h-8 text-accent mr-3" />
-          Media Library
-        </h1>
-        <p className="text-text-secondary">
-          Organize and manage all your video assets, images, and audio files in one place.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-text-primary">Media Library</h1>
+          <p className="text-text-secondary mt-1">Organize and manage all your video assets</p>
+        </div>
+        <div className="flex gap-2">
+          <Button variant="outline">
+            <FolderPlus className="w-4 h-4" />
+            New Folder
+          </Button>
+          <Button variant="primary">
+            <Upload className="w-4 h-4" />
+            Upload Assets
+          </Button>
+        </div>
       </div>
-      
-      {/* Controls */}
-      <div className="card">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4 mb-6">
+
+      {/* Filters and Search */}
+      <Card className="p-6">
+        <div className="flex flex-col lg:flex-row lg:items-center gap-4">
           {/* Search */}
-          <div className="relative flex-1 max-w-md">
+          <div className="flex-1 relative">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary" />
             <input
               type="text"
               placeholder="Search assets..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-bg border border-surface/20 rounded-lg text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent/50"
+              className="w-full pl-10 pr-4 py-2 bg-bg border border-surface rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/50 text-text-primary placeholder-text-secondary"
             />
           </div>
-          
-          {/* Filters and Upload */}
-          <div className="flex items-center space-x-4">
-            <select
-              value={filterType}
-              onChange={(e) => setFilterType(e.target.value)}
-              className="px-4 py-2 bg-bg border border-surface/20 rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/50"
+
+          {/* Category Filter */}
+          <div className="flex gap-2 overflow-x-auto">
+            {categories.map((category) => (
+              <Button
+                key={category.id}
+                variant={selectedCategory === category.id ? 'primary' : 'outline'}
+                size="sm"
+                onClick={() => setSelectedCategory(category.id)}
+                className="whitespace-nowrap"
+              >
+                {category.name} ({category.count})
+              </Button>
+            ))}
+          </div>
+
+          {/* View Toggle */}
+          <div className="flex items-center gap-1 border border-surface rounded-lg p-1">
+            <Button
+              variant={viewMode === 'grid' ? 'primary' : 'outline'}
+              size="sm"
+              onClick={() => setViewMode('grid')}
+              className="border-0"
             >
-              <option value="all">All Types</option>
-              <option value="video">Videos</option>
-              <option value="image">Images</option>
-              <option value="audio">Audio</option>
-            </select>
-            
-            <div className="flex items-center border border-surface/20 rounded-lg overflow-hidden">
-              <button
-                onClick={() => setViewMode('grid')}
-                className={`p-2 ${viewMode === 'grid' ? 'bg-accent/20 text-accent' : 'text-text-secondary hover:text-text-primary'}`}
-              >
-                <Grid className="w-4 h-4" />
-              </button>
-              <button
-                onClick={() => setViewMode('list')}
-                className={`p-2 ${viewMode === 'list' ? 'bg-accent/20 text-accent' : 'text-text-secondary hover:text-text-primary'}`}
-              >
-                <List className="w-4 h-4" />
-              </button>
-            </div>
-            
-            <button className="btn-primary flex items-center">
-              <Upload className="w-4 h-4 mr-2" />
-              Upload
-            </button>
+              <Grid className="w-4 h-4" />
+            </Button>
+            <Button
+              variant={viewMode === 'list' ? 'primary' : 'outline'}
+              size="sm"
+              onClick={() => setViewMode('list')}
+              className="border-0"
+            >
+              <List className="w-4 h-4" />
+            </Button>
           </div>
         </div>
-        
-        {/* Assets Grid/List */}
+      </Card>
+
+      {/* Assets Grid/List */}
+      <Card className="p-6">
         {viewMode === 'grid' ? (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-            {filteredAssets.map((asset) => {
-              const TypeIcon = getTypeIcon(asset.type);
-              return (
-                <div key={asset.id} className="bg-bg rounded-lg overflow-hidden hover:bg-bg/80 transition-colors border border-surface/20 group">
-                  <div className="aspect-video bg-surface flex items-center justify-center relative">
-                    {asset.thumbnail ? (
-                      <img 
-                        src={asset.thumbnail} 
-                        alt={asset.name}
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <TypeIcon className="w-12 h-12 text-text-secondary" />
-                    )}
-                    {asset.duration && (
-                      <div className="absolute bottom-2 right-2 bg-black/60 text-white text-xs px-2 py-1 rounded">
-                        {asset.duration}
-                      </div>
-                    )}
-                  </div>
-                  <div className="p-3">
-                    <h3 className="font-medium text-text-primary truncate group-hover:text-accent transition-colors">
-                      {asset.name}
-                    </h3>
-                    <div className="flex items-center justify-between text-sm text-text-secondary mt-1">
-                      <span>{asset.size}</span>
-                      <span>{new Date(asset.uploadDate).toLocaleDateString()}</span>
-                    </div>
-                  </div>
+            {filteredAssets.map((asset) => (
+              <div key={asset.id} className="group bg-bg rounded-lg p-4 border border-surface/50 hover:border-primary/50 transition-colors">
+                <div className="aspect-video bg-surface rounded-lg mb-3 flex items-center justify-center text-4xl">
+                  {asset.thumbnail}
                 </div>
-              );
-            })}
+                
+                <h3 className="font-medium text-text-primary truncate mb-1">{asset.name}</h3>
+                <p className="text-sm text-text-secondary">{asset.size}</p>
+                {asset.duration && (
+                  <p className="text-sm text-text-secondary">{asset.duration}</p>
+                )}
+                
+                <div className="flex items-center gap-2 mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <Button variant="outline" size="sm">
+                    <Play className="w-3 h-3" />
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Download className="w-3 h-3" />
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Trash2 className="w-3 h-3" />
+                  </Button>
+                </div>
+              </div>
+            ))}
           </div>
         ) : (
           <div className="space-y-2">
-            {filteredAssets.map((asset) => {
-              const TypeIcon = getTypeIcon(asset.type);
-              return (
-                <div key={asset.id} className="flex items-center p-4 bg-bg rounded-lg hover:bg-bg/80 transition-colors border border-surface/20">
-                  <div className="w-12 h-12 bg-surface rounded-lg flex items-center justify-center mr-4">
-                    {asset.thumbnail ? (
-                      <img 
-                        src={asset.thumbnail} 
-                        alt={asset.name}
-                        className="w-full h-full object-cover rounded-lg"
-                      />
-                    ) : (
-                      <TypeIcon className="w-6 h-6 text-text-secondary" />
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-medium text-text-primary">{asset.name}</h3>
-                    <div className="flex items-center space-x-4 text-sm text-text-secondary mt-1">
-                      <span>{asset.type}</span>
-                      <span>{asset.size}</span>
-                      {asset.duration && <span>{asset.duration}</span>}
-                      <span>{new Date(asset.uploadDate).toLocaleDateString()}</span>
-                    </div>
-                  </div>
+            {filteredAssets.map((asset) => (
+              <div key={asset.id} className="flex items-center gap-4 p-3 rounded-lg hover:bg-bg transition-colors">
+                <div className="text-2xl">{asset.thumbnail}</div>
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-medium text-text-primary truncate">{asset.name}</h3>
+                  <p className="text-sm text-text-secondary">
+                    {asset.size} • {asset.date} {asset.duration && `• ${asset.duration}`}
+                  </p>
                 </div>
-              );
-            })}
+                <div className="flex items-center gap-2">
+                  <Button variant="outline" size="sm">
+                    <Play className="w-4 h-4" />
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Download className="w-4 h-4" />
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    <Trash2 className="w-4 h-4" />
+                  </Button>
+                </div>
+              </div>
+            ))}
           </div>
         )}
-      </div>
+      </Card>
     </div>
-  );
+  )
 }
 
-export default MediaLibrary;
+export default MediaLibrary

@@ -15,6 +15,7 @@ export default {
         'text-secondary': 'hsl(0 0% 75%)',
       },
       borderRadius: {
+        'xs': '4px',
         'sm': '4px',
         'md': '8px',
         'lg': '12px',
@@ -27,13 +28,6 @@ export default {
         'lg': '24px',
         'xl': '32px',
       },
-      fontSize: {
-        'caption': ['0.875rem', { fontWeight: '300' }],
-        'body': ['1rem', { fontWeight: '400' }],
-        'subheading': ['1.25rem', { fontWeight: '500' }],
-        'headline': ['1.875rem', { fontWeight: '600' }],
-        'display': ['3rem', { fontWeight: '700' }],
-      },
       boxShadow: {
         'sm': '0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px 0 rgba(0, 0, 0, 0.06)',
         'md': '0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)',
@@ -41,17 +35,7 @@ export default {
       },
       animation: {
         'fade-in': 'fadeIn 200ms cubic-bezier(0.4, 0, 0.2, 1)',
-        'slide-in': 'slideIn 400ms cubic-bezier(0.4, 0, 0.2, 1)',
-      },
-      keyframes: {
-        fadeIn: {
-          '0%': { opacity: '0' },
-          '100%': { opacity: '1' },
-        },
-        slideIn: {
-          '0%': { transform: 'translateY(10px)', opacity: '0' },
-          '100%': { transform: 'translateY(0)', opacity: '1' },
-        },
+        'slide-up': 'slideUp 200ms cubic-bezier(0.4, 0, 0.2, 1)',
       },
     },
   },

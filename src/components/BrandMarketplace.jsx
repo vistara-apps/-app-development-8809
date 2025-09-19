@@ -1,163 +1,250 @@
-import React, { useState } from 'react';
-import { Store, Search, Filter, TrendingUp, Users, DollarSign, Star } from 'lucide-react';
-
-const mockBrands = [
-  {
-    id: 1,
-    name: "TechFlow Inc.",
-    industry: "Technology",
-    logo: "https://images.unsplash.com/photo-1599305445671-ac291c95aaa9?w=80&h=80&fit=crop",
-    budget: "$5,000 - $10,000",
-    rating: 4.8,
-    projects: 24,
-    description: "Looking for creators to showcase our latest software products through engaging video content."
-  },
-  {
-    id: 2,
-    name: "GreenEarth Co.",
-    industry: "Sustainability",
-    logo: "https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=80&h=80&fit=crop",
-    budget: "$2,000 - $5,000",
-    rating: 4.9,
-    projects: 18,
-    description: "Seeking environmental advocates to create content about sustainable living and eco-friendly products."
-  },
-  {
-    id: 3,
-    name: "FitLife Studios",
-    industry: "Health & Fitness",
-    logo: "https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=80&h=80&fit=crop",
-    budget: "$3,000 - $8,000",
-    rating: 4.7,
-    projects: 31,
-    description: "Partner with fitness enthusiasts to create workout videos and promote healthy lifestyle products."
-  }
-];
+import React, { useState } from 'react'
+import Card from './ui/Card'
+import Button from './ui/Button'
+import { Store, TrendingUp, Users, DollarSign, Star, Clock, Send } from 'lucide-react'
 
 function BrandMarketplace() {
-  const [searchTerm, setSearchTerm] = useState('');
-  const [filterIndustry, setFilterIndustry] = useState('all');
+  const [activeTab, setActiveTab] = useState('opportunities')
 
-  const filteredBrands = mockBrands.filter(brand => {
-    const matchesSearch = brand.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-                         brand.description.toLowerCase().includes(searchTerm.toLowerCase());
-    const matchesFilter = filterIndustry === 'all' || brand.industry.toLowerCase() === filterIndustry;
-    return matchesSearch && matchesFilter;
-  });
+  const opportunities = [
+    {
+      id: 1,
+      brand: 'TechCorp',
+      title: 'Product Demo Video Campaign',
+      budget: '$2,500 - $5,000',
+      deadline: '7 days',
+      description: 'Create engaging product demonstration videos for our new smartphone line.',
+      requirements: ['60-90 second videos', 'Professional quality', 'Tech-savvy audience'],
+      rating: 4.8,
+      logo: '🏢'
+    },
+    {
+      id: 2,
+      brand: 'FashionForward',
+      title: 'Social Media Content Series',
+      budget: '$1,200 - $2,500',
+      deadline: '14 days',
+      description: 'Develop a series of short-form content for Instagram and TikTok.',
+      requirements: ['15-30 second clips', 'Trendy style', 'Gen Z appeal'],
+      rating: 4.6,
+      logo: '👗'
+    },
+    {
+      id: 3,
+      brand: 'EcoLife',
+      title: 'Sustainability Campaign',
+      budget: '$3,000 - $6,000',
+      deadline: '21 days',
+      description: 'Educational content about sustainable living practices.',
+      requirements: ['Educational tone', 'Factual content', 'Call-to-action'],
+      rating: 4.9,
+      logo: '🌱'
+    }
+  ]
+
+  const earnings = [
+    { period: 'This Month', amount: '$2,341', growth: '+25%' },
+    { period: 'Last Month', amount: '$1,872', growth: '+12%' },
+    { period: 'Total Earnings', amount: '$12,750', growth: '+45%' },
+  ]
+
+  const activeProjects = [
+    { id: 1, brand: 'TechCorp', title: 'Smartphone Demo', progress: 75, deadline: '3 days' },
+    { id: 2, brand: 'FitnessPlus', title: 'Workout Series', progress: 45, deadline: '8 days' },
+    { id: 3, brand: 'CookingMaster', title: 'Recipe Videos', progress: 90, deadline: '2 days' },
+  ]
 
   return (
     <div className="space-y-6 animate-fade-in">
       {/* Header */}
-      <div className="mb-8">
-        <h1 className="text-3xl font-bold text-text-primary mb-2 flex items-center">
-          <Store className="w-8 h-8 text-accent mr-3" />
-          Brand Marketplace
-        </h1>
-        <p className="text-text-secondary">
-          Connect with brands and monetize your content through sponsored partnerships.
-        </p>
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <h1 className="text-3xl font-bold text-text-primary">Brand Marketplace</h1>
+          <p className="text-text-secondary mt-1">Connect with brands and monetize your content</p>
+        </div>
+        <Button variant="primary">
+          <Send className="w-4 h-4" />
+          Submit Proposal
+        </Button>
       </div>
-      
-      {/* Stats Cards */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 lg:gap-6">
-        <div className="card text-center">
-          <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-            <DollarSign className="w-6 h-6 text-accent" />
-          </div>
-          <h3 className="text-2xl font-bold text-text-primary">$45K+</h3>
-          <p className="text-text-secondary">Total Earnings</p>
-        </div>
-        <div className="card text-center">
-          <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-            <Users className="w-6 h-6 text-primary" />
-          </div>
-          <h3 className="text-2xl font-bold text-text-primary">127</h3>
-          <p className="text-text-secondary">Active Brands</p>
-        </div>
-        <div className="card text-center">
-          <div className="w-12 h-12 bg-accent/10 rounded-lg flex items-center justify-center mx-auto mb-3">
-            <TrendingUp className="w-6 h-6 text-accent" />
-          </div>
-          <h3 className="text-2xl font-bold text-text-primary">23</h3>
-          <p className="text-text-secondary">Completed Projects</p>
-        </div>
-      </div>
-      
-      {/* Search and Filters */}
-      <div className="card">
-        <div className="flex flex-col lg:flex-row items-start lg:items-center gap-4 mb-6">
-          <div className="relative flex-1 max-w-md">
-            <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-secondary" />
-            <input
-              type="text"
-              placeholder="Search brands..."
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-bg border border-surface/20 rounded-lg text-text-primary placeholder-text-secondary focus:outline-none focus:ring-2 focus:ring-accent/50"
-            />
-          </div>
-          
-          <select
-            value={filterIndustry}
-            onChange={(e) => setFilterIndustry(e.target.value)}
-            className="px-4 py-2 bg-bg border border-surface/20 rounded-lg text-text-primary focus:outline-none focus:ring-2 focus:ring-accent/50"
-          >
-            <option value="all">All Industries</option>
-            <option value="technology">Technology</option>
-            <option value="sustainability">Sustainability</option>
-            <option value="health & fitness">Health & Fitness</option>
-            <option value="fashion">Fashion</option>
-            <option value="food & beverage">Food & Beverage</option>
-          </select>
-        </div>
-        
-        {/* Brand Cards */}
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          {filteredBrands.map((brand) => (
-            <div key={brand.id} className="bg-bg rounded-lg p-6 border border-surface/20 hover:border-accent/30 transition-all duration-200 group">
-              <div className="flex items-start justify-between mb-4">
-                <div className="flex items-center">
-                  <img 
-                    src={brand.logo} 
-                    alt={brand.name}
-                    className="w-12 h-12 rounded-lg object-cover mr-4"
-                  />
-                  <div>
-                    <h3 className="font-semibold text-text-primary group-hover:text-accent transition-colors">
-                      {brand.name}
-                    </h3>
-                    <p className="text-sm text-text-secondary">{brand.industry}</p>
-                  </div>
-                </div>
-                <div className="flex items-center text-sm text-accent">
-                  <Star className="w-4 h-4 mr-1 fill-current" />
-                  {brand.rating}
-                </div>
+
+      {/* Earnings Overview */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+        {earnings.map((earning, index) => (
+          <Card key={index} className="p-6">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="text-sm text-text-secondary">{earning.period}</p>
+                <p className="text-2xl font-bold text-text-primary mt-1">{earning.amount}</p>
+                <p className="text-sm text-accent mt-1">{earning.growth}</p>
               </div>
-              
-              <p className="text-text-secondary mb-4 line-clamp-2">
-                {brand.description}
-              </p>
-              
-              <div className="flex items-center justify-between text-sm text-text-secondary mb-4">
-                <span className="font-medium text-accent">{brand.budget}</span>
-                <span>{brand.projects} projects completed</span>
-              </div>
-              
-              <div className="flex items-center space-x-3">
-                <button className="btn-outline flex-1">
-                  View Details
-                </button>
-                <button className="btn-primary flex-1">
-                  Apply Now
-                </button>
+              <div className="bg-primary/10 p-3 rounded-lg">
+                <DollarSign className="w-6 h-6 text-primary" />
               </div>
             </div>
+          </Card>
+        ))}
+      </div>
+
+      {/* Tabs */}
+      <div className="flex gap-1 bg-surface rounded-lg p-1">
+        {[
+          { id: 'opportunities', label: 'Opportunities', icon: Store },
+          { id: 'active', label: 'Active Projects', icon: Clock },
+          { id: 'profile', label: 'Creator Profile', icon: Users },
+        ].map((tab) => {
+          const Icon = tab.icon
+          return (
+            <button
+              key={tab.id}
+              onClick={() => setActiveTab(tab.id)}
+              className={`flex-1 flex items-center justify-center gap-2 px-4 py-2 rounded-md font-medium transition-colors ${
+                activeTab === tab.id
+                  ? 'bg-primary text-white'
+                  : 'text-text-secondary hover:text-text-primary'
+              }`}
+            >
+              <Icon className="w-4 h-4" />
+              {tab.label}
+            </button>
+          )
+        })}
+      </div>
+
+      {/* Tab Content */}
+      {activeTab === 'opportunities' && (
+        <div className="space-y-4">
+          {opportunities.map((opportunity) => (
+            <Card key={opportunity.id} className="p-6">
+              <div className="flex flex-col lg:flex-row lg:items-start gap-6">
+                <div className="flex items-start gap-4 flex-1">
+                  <div className="text-3xl">{opportunity.logo}</div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 mb-2">
+                      <h3 className="text-lg font-semibold text-text-primary">{opportunity.title}</h3>
+                      <div className="flex items-center gap-1 text-sm text-accent">
+                        <Star className="w-4 h-4 fill-current" />
+                        {opportunity.rating}
+                      </div>
+                    </div>
+                    <p className="text-text-secondary mb-3">{opportunity.description}</p>
+                    
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {opportunity.requirements.map((req, index) => (
+                        <span key={index} className="px-2 py-1 bg-surface rounded text-sm text-text-secondary">
+                          {req}
+                        </span>
+                      ))}
+                    </div>
+                    
+                    <div className="flex flex-wrap items-center gap-4 text-sm text-text-secondary">
+                      <span className="flex items-center gap-1">
+                        <DollarSign className="w-4 h-4" />
+                        {opportunity.budget}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-4 h-4" />
+                        {opportunity.deadline}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div className="flex gap-2">
+                  <Button variant="outline">Learn More</Button>
+                  <Button variant="primary">Apply Now</Button>
+                </div>
+              </div>
+            </Card>
           ))}
         </div>
-      </div>
+      )}
+
+      {activeTab === 'active' && (
+        <div className="space-y-4">
+          {activeProjects.map((project) => (
+            <Card key={project.id} className="p-6">
+              <div className="flex items-center justify-between mb-4">
+                <div>
+                  <h3 className="text-lg font-semibold text-text-primary">{project.title}</h3>
+                  <p className="text-text-secondary">{project.brand}</p>
+                </div>
+                <div className="text-right">
+                  <p className="text-sm text-text-secondary">Due in {project.deadline}</p>
+                </div>
+              </div>
+              
+              <div className="mb-4">
+                <div className="flex items-center justify-between text-sm mb-2">
+                  <span className="text-text-secondary">Progress</span>
+                  <span className="text-text-primary font-medium">{project.progress}%</span>
+                </div>
+                <div className="w-full bg-surface rounded-full h-2">
+                  <div 
+                    className="bg-primary h-2 rounded-full transition-all duration-300"
+                    style={{ width: `${project.progress}%` }}
+                  />
+                </div>
+              </div>
+              
+              <div className="flex gap-2">
+                <Button variant="outline" size="sm">View Details</Button>
+                <Button variant="primary" size="sm">Continue Work</Button>
+              </div>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {activeTab === 'profile' && (
+        <Card className="p-6">
+          <div className="max-w-2xl">
+            <h2 className="text-xl font-semibold text-text-primary mb-6">Creator Profile</h2>
+            
+            <div className="space-y-6">
+              <div className="flex items-center gap-4">
+                <div className="w-20 h-20 bg-primary/10 rounded-full flex items-center justify-center text-2xl">
+                  👤
+                </div>
+                <div>
+                  <h3 className="text-lg font-semibold text-text-primary">Alex Creator</h3>
+                  <p className="text-text-secondary">Video Production Specialist</p>
+                  <div className="flex items-center gap-1 mt-1">
+                    <Star className="w-4 h-4 fill-current text-accent" />
+                    <span className="text-sm text-text-primary">4.9 (127 reviews)</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-text-primary mb-2">Specializations</h4>
+                <div className="flex flex-wrap gap-2">
+                  {['Product Demos', 'Explainer Videos', 'Social Media Content', 'Brand Storytelling'].map((spec) => (
+                    <span key={spec} className="px-3 py-1 bg-surface rounded-full text-sm text-text-secondary">
+                      {spec}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              
+              <div>
+                <h4 className="font-medium text-text-primary mb-2">Portfolio Highlights</h4>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                  {[1, 2, 3].map((item) => (
+                    <div key={item} className="aspect-video bg-surface rounded-lg flex items-center justify-center">
+                      <span className="text-text-secondary">Video {item}</span>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              
+              <Button variant="primary">Update Profile</Button>
+            </div>
+          </div>
+        </Card>
+      )}
     </div>
-  );
+  )
 }
 
-export default BrandMarketplace;
+export default BrandMarketplace
